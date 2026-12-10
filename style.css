@@ -7,6 +7,11 @@
     scroll-behavior: smooth;
     list-style: none;
 }
+body{
+    background: #ffffff;
+    color: #111111;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
 header{
     position: fixed;
     top: 1rem;
@@ -74,9 +79,18 @@ li a:hover::before{
     background: linear-gradient(to right,rgb(255,0,255),rgb(0,157,255));
     transform: scale(1.03);
 }
-menu-icon{
+#menu-icon{
     font-size: 2rem;
-    display:none;
+    display: none;
+    cursor: pointer;
+}
+#theme-icon{
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+#theme-icon:hover{
+    transform: scale(1.1);
 }
 section{
     min-height: 100vh;
@@ -247,4 +261,217 @@ section{
 .project-card h3{
     font-size: 2rem;
     font-weight: 500;
+}
+.input-box{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 2rem;
+    margin-top: 5rem;
+}
+.input-box input{
+    border-radius: 3rem;
+    border: 2px solid black;
+    padding: 2rem 8rem;
+    font-size: 3rem;
+}
+.input-box input::placeholder{
+    font-size: 3rem;
+}
+.input{
+    position: relative;
+}
+.input i{
+    position: absolute;
+    font-size: 3.5rem;
+    top: 50%;
+    left: 2.2rem;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+footer{
+    bottom: 0;
+    left: 0;
+    height: 10rem;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+}
+footer ul{
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+footer ul li a{
+    color: black;
+    font-weight: 600;
+}
+.copyright{
+    font-size: 300;
+    margin-top: 2rem;
+}
+
+/* Dark theme */
+body.dark{
+    background: #111111;
+    color: #f5f5f5;
+}
+body.dark .btn{
+    border-color: #f5f5f5;
+    color: #f5f5f5;
+}
+body.dark .btn:hover{
+    background-color: #f5f5f5;
+    color: #111111;
+}
+body.dark .grid-card,
+body.dark .project-card{
+    border-color: #f5f5f5;
+}
+body.dark .grid-card:hover,
+body.dark .project-card:hover{
+    background-color: #f5f5f5;
+    color: #111111;
+}
+body.dark .project-card:hover .btn{
+    border-color: #111111;
+    color: #111111;
+}
+body.dark .project-card:hover .btn:hover{
+    background-color: #111111;
+    color: #ffffff;
+    border-color: #111111;
+}
+body.dark .input-box input{
+    background: #1c1c1c;
+    color: #f5f5f5;
+    border-color: #f5f5f5;
+}
+body.dark .input-box input::placeholder{
+    color: #bbbbbb;
+}
+body.dark footer ul li a{
+    color: #f5f5f5;
+}
+body.dark .input i{
+    color: #f5f5f5;
+}
+@media(max-width:1280px){
+    header{
+        padding: 1rem 2rem;
+        gap: 2rem;
+    }
+    .about .about-container{
+        gap: 3rem;
+    }
+    .experience-info{
+        flex-direction: column;
+    }
+    .input-box input{
+        padding: 2rem 5rem;
+        font-size: 2.5rem;
+    }
+    .input-box::placeholder{
+        font-size: 2.5rem;
+    }
+    .input-box i{
+        font-size: 2.5rem;
+    }
+}
+@media(max-width:768px){
+    header{
+        gap: 1rem;
+        padding: 1rem 1rem;
+    }
+    header .logo{
+        font-size: 1rem;
+    }
+    header .visit-btn{
+        display: none;
+    }
+    .about-container{
+        flex-direction: column;
+    }
+    .input-box input{
+        padding: 1rem 2rem 1rem 4rem;
+        font-size: 1rem;
+        width: 100%;
+    }
+    .input-box input::placeholder{
+        font-size: 1rem;
+    }
+    .input i{
+        font-size: 1.5rem;
+        left: 1.2rem;
+    }
+    .grid{
+        grid-template-columns: repeat(1,1fr);
+    }
+    .experience-info img{
+        width: 70vw;
+    }
+}
+@media(max-width:600px){
+    header #menu-icon{
+        display: block;
+    }
+    .nav-links{
+        position: absolute;
+        top: 100%;
+        left: 0;
+        margin-top: 1rem;
+        width: 100%;
+        padding: 1rem;
+        color: white;
+        flex-direction: column;
+        align-items: center;
+        background: rgba(0,0,0,0.9);
+        border-radius: 1.5rem;
+        display: none;
+    }
+    .nav-links li{
+        margin-top: 0.5rem;
+        padding: 0.5rem;
+    }
+    .nav-links.active{
+        display: flex;
+    }
+    header{
+        padding: 1rem 2rem;
+        gap: 2rem;
+        width: calc(100% - 2rem);
+        justify-content: space-between;
+    }
+    header .logo{
+        font-size: 1.2rem;
+    }
+    .about-container img{
+        width: 60vw;
+    }
+    .input-box input{
+        padding: 0.8rem 1rem 0.8rem 3.5rem;
+        width: 100%;
+        font-size: 1rem;
+    }
+    .input-box input::placeholder{
+        font-size: 1rem;
+    }
+    .input{
+        width: 100%;
+        max-width: 100%;
+    }
+    .input i{
+        font-size: 1.2rem;
+        left: 1rem;
+    }
+    footer ul{
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
 }
